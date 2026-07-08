@@ -1,0 +1,20 @@
+# Secure Double-Entry Banking Ledger Engine
+
+A lightweight, secure, and self-contained console-based banking application written in Java. This system demonstrates core Object-Oriented Programming (OOP) design patterns, absolute state encapsulation, defensive programming, and a strict Separation of Concerns (SoC) architecture.
+
+---
+
+## 🏗️ System Architecture
+
+The application is structured into four distinct components to maintain modularity and isolation of responsibilities:
+
+1. **`AccountModel` (The Vault):** Manages individual user profile structures and account balances using `BigDecimal` to prevent floating-point binary rounding errors. It strictly encapsulates its data, forcing all updates to pass through protective validation gates (`credit` and `debit`).
+2. **`TransactionRecord` (The Receipt):** An immutable data capsule representing a point-in-time receipt of a fund movement. It automatically stamps itself with a unique `UUID` string and a high-precision `LocalDateTime` timestamp upon initialization.
+3. **`LedgerService` (The Core Engine):** The orchestration layer. It manages accounts via a private internal `HashMap` database, resolves human-readable names to internal transaction keys, validates business-logic rules, and logs transactions into an unalterable history ledger.
+4. **`Main` (The Interface Gatekeeper):** Handles user interactions through a terminal menu system using `Scanner`. It serves as the frontend boundary, ensuring basic user input sanitation without polluting the core ledger business logic.
+
+---
+
+## 🛠️ Transfer Safety Gates & Lifecycle
+
+When a fund transfer is initiated, the engine coordinates a sequential checklist of validation rules within `LedgerService` before any balances are modified:
